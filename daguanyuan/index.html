@@ -59,8 +59,14 @@
   .big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red-edge)}
   .link-btn{font-size:24px;padding:8px 20px;background:transparent;color:#7a4a22;text-decoration:underline}
 </style>
+<link rel="stylesheet" href="/games/navigation.css">
+<script src="/games/navigation.js" defer></script>
 </head>
 <body>
+  <nav class="game-directory-nav" aria-label="游戏导航">
+    <a href="/games/" data-games-link>← 返回小游戏</a>
+    <a href="/" data-directory-link="Project directory">项目导航</a>
+  </nav>
   <h1>红楼梦 · 大观园</h1>
   <div id="sub"></div>
   <div id="msg" class="hide"></div>

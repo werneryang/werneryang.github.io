@@ -77,9 +77,15 @@
   .link-btn{font:inherit;font-weight:800;border:0;font-size:23px;padding:6px 16px;background:transparent;color:#7a4a22;text-decoration:underline;cursor:pointer}
   .credit{font-size:17px;color:#7a6650}
 </style>
+<link rel="stylesheet" href="/games/navigation.css">
+<script src="/games/navigation.js" defer></script>
 </head>
 <body>
 <div id="app">
+  <nav class="game-directory-nav" aria-label="游戏导航">
+    <a href="/games/" data-games-link>← 返回小游戏</a>
+    <a href="/" data-directory-link="Project directory">项目导航</a>
+  </nav>
   <header>
     <button id="sampleBtn" aria-label="看样图"><img id="sampleThumb" alt=""><span>样图</span></button>
     <div class="ht"><h1>大观园 · 照图摆</h1><div id="prog"></div></div>

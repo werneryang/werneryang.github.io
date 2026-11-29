@@ -59,8 +59,14 @@
   #win button.small{font-size:26px;padding:14px 30px;background:transparent;color:#8a5a2b;box-shadow:none;text-decoration:underline}
   #win button:active{transform:translateY(4px)}
 </style>
+<link rel="stylesheet" href="/games/navigation.css">
+<script src="/games/navigation.js" defer></script>
 </head>
 <body>
+  <nav class="game-directory-nav" aria-label="游戏导航">
+    <a href="/games/" data-games-link>← 返回小游戏</a>
+    <a href="/" data-directory-link="Project directory">项目导航</a>
+  </nav>
   <h1>找出两个一样的图案</h1>
   <div id="status"><span class="lv" id="lv">第 1 关</span><span class="sc" id="sc">⭐ 0 分</span></div>
   <div id="msg" class="hide">对了！</div>

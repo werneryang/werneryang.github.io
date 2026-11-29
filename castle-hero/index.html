@@ -12,7 +12,7 @@
   html,body{margin:0;height:100%;overflow:hidden;background:#7c4a31;overscroll-behavior:none;
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#2b1d10}
   canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
-  #hud{position:fixed;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) 8px 0;display:flex;gap:6px;align-items:center;justify-content:space-between;pointer-events:none}
+  #hud{position:fixed;left:0;right:0;top:var(--game-directory-nav-height);padding:calc(8px + env(safe-area-inset-top)) 8px 0;display:flex;gap:6px;align-items:center;justify-content:space-between;pointer-events:none}
   .pill{background:linear-gradient(#4a3320,#2f2014);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:18px;display:flex;align-items:center;gap:6px;white-space:nowrap;
     box-shadow:0 2px 0 #1c120a, inset 0 1px 0 rgba(255,255,255,.18);border:2px solid #6b4a2c}
   .coin-ic{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c0,#ffcf3d 45%,#c98a12);box-shadow:0 0 0 2px #a86f0c;display:inline-block}
@@ -39,8 +39,14 @@
   .ov button small{display:block;font-size:15px;font-weight:700;opacity:.75;margin-top:2px}
   .ov button:active{transform:translateY(4px);box-shadow:0 2px 0 #b8871a}
 </style>
+<link rel="stylesheet" href="/games/navigation.css">
+<script src="/games/navigation.js" defer></script>
 </head>
 <body>
+  <nav class="game-directory-nav game-directory-nav--overlay" aria-label="游戏导航">
+    <a href="/games/" data-games-link>← 返回小游戏</a>
+    <a href="/" data-directory-link="Project directory">项目导航</a>
+  </nav>
 <canvas id="c"></canvas>
 <div id="hud">
   <div class="pill" id="coins"><span class="coin-ic"></span><span id="coinN">0</span></div>
@@ -81,7 +87,7 @@ let scale = 1, offX = 0, offY = 0, dpr = 1;
 function resize() {
   dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-  const topPad = 54, botPad = 64;
+  const topPad = Math.ceil($('hud').getBoundingClientRect().bottom) + 6, botPad = 64;
   scale = Math.min(innerWidth / WW, (innerHeight - topPad - botPad) / WH);
   offX = (innerWidth - WW * scale) / 2; offY = topPad + (innerHeight - topPad - botPad - WH * scale) / 2;
 }

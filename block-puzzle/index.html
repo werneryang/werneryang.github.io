@@ -33,9 +33,15 @@
   .card button{margin-top:16px;background:var(--accent);color:#222;padding:12px 28px;font-size:18px;font-weight:700}
   @keyframes fade{from{opacity:0}to{opacity:1}}
 </style>
+<link rel="stylesheet" href="/games/navigation.css">
+<script src="/games/navigation.js" defer></script>
 </head>
 <body>
 <div id="app">
+  <nav class="game-directory-nav" aria-label="游戏导航">
+    <a href="/games/" data-games-link>← 返回小游戏</a>
+    <a href="/" data-directory-link="Project directory">项目导航</a>
+  </nav>
   <header>
     <div class="box"><span class="lbl">Best</span><span id="best">0</span></div>
     <div class="box"><span class="lbl">Score</span><span id="score">0</span></div>
@@ -90,9 +96,9 @@ try { best = +localStorage.getItem('bp_best') || 0; } catch (e) {}
 let W, H, cell, bx, by, trayY, trayH, nextY, nextH, dpr;
 function layout() {
   dpr = window.devicePixelRatio || 1;
-  const header = document.querySelector('header').getBoundingClientRect().height;
+  const canvasTop = cv.getBoundingClientRect().top;
   const aw = Math.min(window.innerWidth, 500);
-  const ah = window.innerHeight - header - 8;
+  const ah = window.innerHeight - canvasTop - 8;
   cell = Math.floor(Math.min((aw - 24) / N, ah / (N + 5.5)));
   W = aw; H = Math.floor(cell * (N + 5.5));
   cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.style.flex = 'none';

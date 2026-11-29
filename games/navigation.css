@@ -1,0 +1,40 @@
+:root {
+  --game-directory-nav-height: 36px;
+}
+
+.game-directory-nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: var(--game-directory-nav-height);
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.game-directory-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.game-directory-nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.game-directory-nav--overlay {
+  position: fixed;
+  z-index: 2;
+  inset: env(safe-area-inset-top) auto auto 50%;
+  transform: translateX(-50%);
+  padding: 0 14px;
+  border-radius: 0 0 12px 12px;
+  color: #fff;
+  background: #322216;
+  white-space: nowrap;
+}

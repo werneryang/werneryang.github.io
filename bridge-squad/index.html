@@ -6,9 +6,15 @@
 <title>蓝队冲冲冲</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d80ef'/%3E%3Cpath d='M7 23V9h6v14zm12 0V9h6v14z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/games/navigation.css">
+<script src="/games/navigation.js" defer></script>
 </head>
 <body>
 <main class="app">
+  <nav class="game-directory-nav" aria-label="游戏导航">
+    <a href="/games/" data-games-link>← 返回小游戏</a>
+    <a href="/" data-directory-link="Project directory">项目导航</a>
+  </nav>
   <header><div class="brand"><span class="mark" aria-hidden="true">Ⅱ</span><div><h1>蓝队冲冲冲</h1><p>海上长桥 · 集结出发</p></div></div><button id="pause" class="icon-button" aria-label="暂停游戏" disabled>Ⅱ</button></header>
   <div class="hud"><div class="team-stat"><span class="dot"></span><span>蓝队</span><strong id="count">10</strong><span class="unit">人</span></div><span id="level">第 1 关</span><span id="distance">0 / 100%</span></div>
   <div class="progress" aria-label="闯关进度"><div id="progress"></div></div>
